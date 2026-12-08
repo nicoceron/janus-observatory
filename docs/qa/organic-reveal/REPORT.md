@@ -1,6 +1,6 @@
 # Continuous companion reveal
 
-2026-09-14 · verified against `http://192.168.80.205:3000/`.
+2026-09-14 · verified against `http://127.0.0.1:3000/`.
 
 The prior implementation mounted companions only when their rounded chapter became active,
 placing them immediately at their final locations. It also let the incoming Earth's idle staging

@@ -26,7 +26,7 @@ Code-source provenance: `deep-space-v21-2026-09-20`, recorded in `art-source.jso
 
 ## Public release
 
-Published at 2026-09-20 23:29:14 UTC to [Janus Observatory](https://janus-observatory.nicocerond.workers.dev/). Cloudflare version `b871fecc-404e-4372-bcdd-9aa614537cf6` serves 100% of traffic; the receipt is `deployment.json`.
+Published at 2026-09-20 23:29:14 UTC to [Janus Observatory](https://janus-observatory.example/). Cloudflare version `b871fecc-404e-4372-bcdd-9aa614537cf6` serves 100% of traffic; the receipt is `deployment.json`.
 
 Public verification passed for all 20 pages, 59 compressed and decoded model checksums, three downloadable artifact checksums, operational health and the missing-route 404. The in-app browser visibly confirmed the black opening sky, loaded Earth, Begin the journey arrival with matching URL/focus and chapter-index travel. Desktop Chromium and mobile WebKit motion checks were performed against the identical release build before upload.
 

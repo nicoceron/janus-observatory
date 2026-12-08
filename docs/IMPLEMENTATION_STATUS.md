@@ -194,8 +194,8 @@ icon/manifest metadata; `robots.txt`; `sitemap.xml`; and generated Open Graph an
 - The final production build prerendered 28/28 pages. Bundle gates passed with 255,853/256,000 gzip
   bytes of initial home-route JavaScript, 444,755 gzip bytes of deferred R3F/Three.js, 446,817 bytes
   of critical visual assets, and 8,018,146 bytes on the complete guided path.
-- The exact LAN development route `http://192.168.80.205:3000/` was reverified after adding it to
-  Next.js `allowedDevOrigins`: client hydration, Start, Branch, Worlds, direct deep-scroll restore,
+- A local LAN development origin was reverified after configuring Next.js `allowedDevOrigins`:
+  client hydration, Start, Branch, Worlds, direct deep-scroll restore,
   and motion-state attributes all work. The prior server-only-looking failure was Next.js rejecting
   cross-origin development resources, not a Story state-machine or `IntersectionObserver` failure.
 

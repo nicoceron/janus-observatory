@@ -90,7 +90,7 @@ paths and transforms the exported meshes.
   the existing 1.5 DPR ceiling. These are requestAnimationFrame scheduling measurements on the
   development Mac, not a GPU benchmark or a claim of 120 rendered frames per second on phones.
 
-Public deployment: [Janus Observatory](https://janus-observatory.nicocerond.workers.dev/),
+Public deployment: [Janus Observatory](https://janus-observatory.example/),
 version `0cea7ce0-0861-4513-8419-01d57c12840f`, September 20 at 06:10:49 UTC. Existing Free
 configuration retained; no paid service added. Previous version
 `eefb2bef-619a-4635-9f78-af7d8d5bc9e9` is recorded for rollback.

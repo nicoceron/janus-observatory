@@ -11,7 +11,7 @@ An interactive, evidence-backed atlas of possible technological civilizations.
 
 ## Architecture
 
-- **Web (`apps/web`, `packages/*`)**: Next.js 16 App Router, React 19, TypeScript, React Three Fiber / Three.js (faceted Blender-finished worlds), D3, GSAP, deployed on Cloudflare Workers via OpenNext.
+- **Web (`apps/web`, `packages/*`)**: Next.js 16 App Router, React 19, TypeScript, React Three Fiber / Three.js (faceted Blender-finished worlds), D3, GSAP. Deployable on AWS Amplify Hosting (`amplify.yml`, monorepo root `apps/web`) or Cloudflare Workers via OpenNext.
 - **Data Pipeline (`pipeline/`)**: Python (`uv`), Pydantic, and Polars for deterministic, source-locked corpus and dataset generation.
 - **Experiments (`experiments/resilience-lab/`)**: Standalone Python resilience validation suite.
 - **Docs (`docs/`)**: Master architecture plan ([`docs/MASTER_PLAN.md`](docs/MASTER_PLAN.md)), numbered ADRs, and QA verification reports.

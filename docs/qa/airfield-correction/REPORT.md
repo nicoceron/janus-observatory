@@ -16,7 +16,7 @@ suppress hydration warnings or remove server rendering. The new browser test lis
 hydration errors (the earlier page-error-only checks did not catch them) and compares the initial
 server SVG attributes with the hydrated DOM.
 
-Validation targets the user's actual development URL, `http://192.168.80.205:3000/`. The five
+Validation targets the user's actual development URL, `http://127.0.0.1:3000/`. The five
 Chromium, Firefox, WebKit and emulated-phone hydration checks pass. Unit tests pass: 120 across
 32 files. Native world exports decode successfully (59 models); origin and S3 front, quarter and
 rear renders were inspected, along with dedicated close-ups of both airports. Those close-ups caught and corrected an oversized parked plane, a stream crossing and S3 building clearance. The adjacent logs record lint, types, production build, asset and

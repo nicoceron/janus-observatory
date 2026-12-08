@@ -1,6 +1,6 @@
 # Cloudflare release
 
-Production target: https://janus-observatory.nicocerond.workers.dev
+Production target: https://janus-observatory.example
 
 The existing account was verified in Cloudflare's dashboard as Workers **Free ($0)**. This deployment uses Workers Static Assets and OpenNext's read-only static cache. No paid services, storage subscriptions, AI calls, image transformations or domain purchases are required. Worker requests remain subject to the Free account's 100,000/day and 10 ms CPU limits. Public model/font/JavaScript asset requests bypass the application worker.
 

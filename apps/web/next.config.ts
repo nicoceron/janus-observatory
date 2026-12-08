@@ -22,7 +22,7 @@ const contentSecurityPolicy = [
 ].join('; ');
 
 const nextConfig: NextConfig = {
-  allowedDevOrigins: ['127.0.0.1', '192.168.80.205'],
+  allowedDevOrigins: ['127.0.0.1'],
   poweredByHeader: false,
   devIndicators: false,
   images: {

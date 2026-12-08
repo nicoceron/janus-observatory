@@ -177,7 +177,7 @@ sheets from the front, back and above and then in the browser, on its world or s
   rendering only.
 - **Keyboard, reduced-motion and WebGL-fallback behaviour** were exercised by the Chromium
   end-to-end suite (accessibility scans, reduced motion, the fallback article), not by hand.
-- **The live site beyond a smoke check.** On `janus-observatory.nicocerond.workers.dev` the home
+- **The live site beyond a smoke check.** On `janus-observatory.example` the home
   page, one atlas world and the observer chapter are opened in a real browser after a deploy; the
   end-to-end suite is not run against the deployment.
 - **The first half second after a jump on software rendering.** A reader who jumps to a chapter

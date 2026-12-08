@@ -1,8 +1,10 @@
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
-const origin =
-  process.env.JANUS_PUBLIC_BASE_URL || 'https://janus-observatory.nicocerond.workers.dev';
+const origin = process.env.JANUS_PUBLIC_BASE_URL;
+if (!origin) {
+  throw new Error('Set JANUS_PUBLIC_BASE_URL to the deployed origin before running verification.');
+}
 const report = {
   origin,
   checkedAt: new Date().toISOString(),

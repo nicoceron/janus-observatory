@@ -25,4 +25,4 @@ Source-art version: `inspector-text-v24-2026-09-21`. Source SHA-256: `9a62794fed
 
 ## Public release
 
-Published 2026-09-21 18:36:40 UTC as Cloudflare version `707d2aea-f52c-47d1-8e11-ad4c67f9de08`, serving 100% of traffic at [Janus Observatory](https://janus-observatory.nicocerond.workers.dev/). The full-motion Earth → Mining hauler → Luna → close/reopen regression passed on the public site in Chromium. Public checks also passed for 20 routes, 59 compressed/decoded model hashes, three downloads, health and 404 handling. See `deployment.json` and `public-verification.json`.
+Published 2026-09-21 18:36:40 UTC as Cloudflare version `707d2aea-f52c-47d1-8e11-ad4c67f9de08`, serving 100% of traffic at [Janus Observatory](https://janus-observatory.example/). The full-motion Earth → Mining hauler → Luna → close/reopen regression passed on the public site in Chromium. Public checks also passed for 20 routes, 59 compressed/decoded model hashes, three downloads, health and 404 handling. See `deployment.json` and `public-verification.json`.

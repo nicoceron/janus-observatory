@@ -6,8 +6,7 @@ import { join } from 'node:path';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const env = {
   ...process.env,
-  JANUS_PUBLIC_BASE_URL:
-    process.env.JANUS_PUBLIC_BASE_URL || 'https://janus-observatory.nicocerond.workers.dev',
+  JANUS_PUBLIC_BASE_URL: process.env.JANUS_PUBLIC_BASE_URL || 'http://localhost:3000',
   NEXT_PUBLIC_JANUS_COMPRESSED_MODELS: 'true',
   JANUS_RESEARCH_PREVIEW_ENABLED: 'false',
   JANUS_AGENT_LIVE_ENABLED: 'false',

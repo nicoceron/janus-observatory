@@ -26,6 +26,6 @@ Original code-art provenance: `chapter-sync-v23-2026-09-20`, source SHA-256 `b0d
 
 ## Public release
 
-Published at 2026-09-21 04:15:41 UTC to [Janus Observatory](https://janus-observatory.nicocerond.workers.dev/#s3). Version `1015d237-78ed-47d5-a4dd-316675259c56` serves 100% of traffic; see `deployment.json`.
+Published at 2026-09-21 04:15:41 UTC to [Janus Observatory](https://janus-observatory.example/#s3). Version `1015d237-78ed-47d5-a4dd-316675259c56` serves 100% of traffic; see `deployment.json`.
 
 Public verification passed for 20 pages, all 59 compressed and decoded model hashes, three downloadable artifact checksums, health and 404 handling. The in-app browser confirmed the deployed S3 composition and matching forward/reverse S3–S4 text/world transitions. Local browser checks ran against the identical release artifact. The existing ignored process-only DNS resolver fallback was used for Cloudflare CLI and verification requests; no TLS, network configuration or access permissions changed.

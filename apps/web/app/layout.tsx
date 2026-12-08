@@ -37,7 +37,9 @@ export const metadata: Metadata = {
     template: '%s · Janus Observatory',
   },
   description: siteDescription,
-  authors: [{ name: 'Janus Observatory', url: 'https://github.com/nicoceron/janus-observatory' }],
+  authors: [
+    { name: 'Janus Observatory', url: 'https://github.com/BlueMarbleSpace/janus-observatory' },
+  ],
   creator: 'Janus Observatory',
   publisher: 'Janus Observatory',
   category: 'science',

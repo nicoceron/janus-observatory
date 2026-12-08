@@ -18,9 +18,8 @@
     "JANUS_CLOUDFLARE": "true",
     "JANUS_RESEARCH_PREVIEW_ENABLED": "false",
     "JANUS_AGENT_LIVE_ENABLED": "false",
-    "JANUS_PUBLIC_BASE_URL": "https://janus-observatory.nicocerond.workers.dev",
+    "JANUS_PUBLIC_BASE_URL": "http://localhost:3000",
   },
-  "account_id": "290e6974d5ab11e9b3563b1c6f9b4584",
   "workers_dev": true,
   "preview_urls": false,
 }

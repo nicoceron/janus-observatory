@@ -73,7 +73,7 @@ Native close-ups and route tests complement these normal-time browser captures.
 
 ## Published result
 
-Deployed to [Janus Observatory](https://janus-observatory.nicocerond.workers.dev/) at
+Deployed to [Janus Observatory](https://janus-observatory.example/) at
 2026-09-20 07:12:52 UTC, version `e53ffb39-3d1e-4e97-ac37-e1303d6ef280` (100% traffic).
 Previous version `0cea7ce0-0861-4513-8419-01d57c12840f` is retained in the deployment receipt.
 No paid service, binding or plan change.

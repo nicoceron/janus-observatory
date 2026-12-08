@@ -1,6 +1,6 @@
 # Crops and continuous flight — 20 September 2026
 
-Published to https://janus-observatory.nicocerond.workers.dev/ at 2026-09-20T19:27:56.431892Z.
+Published to https://janus-observatory.example/ at 2026-09-20T19:27:56.431892Z.
 Cloudflare version `e8ca2fba-91bb-4064-a324-bb7722f70796`, 100% traffic.
 
 ## Result

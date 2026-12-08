@@ -30,14 +30,14 @@
         "--python-exit-code",
         "1",
         "--python",
-        "/Users/ceron/Developer/Projects/janus-observatory/tmp/traffic-correction/render-landings.py",
+        "<repo>/tmp/traffic-correction/render-landings.py",
         "--",
         "--world",
         "s3",
         "--phase",
         "review"
       ],
-      "cwd": "/Users/ceron/Developer/Projects/janus-observatory",
+      "cwd": "<repo>",
       "log": "docs/qa/traffic-correction/render-resources/review-s3.log",
       "limits": {
         "rssBytes": 4294967296,
@@ -113,14 +113,14 @@
         "--python-exit-code",
         "1",
         "--python",
-        "/Users/ceron/Developer/Projects/janus-observatory/tmp/traffic-correction/render-landings.py",
+        "<repo>/tmp/traffic-correction/render-landings.py",
         "--",
         "--world",
         "s3",
         "--phase",
         "review"
       ],
-      "cwd": "/Users/ceron/Developer/Projects/janus-observatory",
+      "cwd": "<repo>",
       "log": "docs/qa/traffic-correction/render-resources/review-s3.log",
       "limits": {
         "rssBytes": 4294967296,

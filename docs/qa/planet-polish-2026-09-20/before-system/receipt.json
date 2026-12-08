@@ -1,5 +1,5 @@
 {
-  "base": "https://janus-observatory.nicocerond.workers.dev",
+  "base": "https://janus-observatory.example",
   "errors": [],
   "receipts": [
     {

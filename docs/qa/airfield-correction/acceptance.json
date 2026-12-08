@@ -1,6 +1,6 @@
 {
   "time": "2026-09-12T19:11:13.325871+00:00",
-  "localUrl": "http://192.168.80.205:3000/",
+  "localUrl": "http://127.0.0.1:3000/",
   "scope": "Starting Earth grass airfields; S3 building clearance; hydration correction",
   "unitTests": 120,
   "hydrationBrowserProfiles": 5,

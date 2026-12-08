@@ -1,6 +1,6 @@
 # Spatial systems and attached names
 
-2026-09-12 · local LAN development site `http://192.168.80.205:3000/`.
+2026-09-12 · local LAN development site `http://127.0.0.1:3000/`.
 Decision: [022](../../DECISION_022_SPATIAL_SYSTEMS.md).
 
 The former grid, persistent body captions and system labels are removed. Earth is the dominant

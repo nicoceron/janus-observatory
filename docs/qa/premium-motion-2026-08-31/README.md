@@ -33,7 +33,7 @@ With the application available at `http://127.0.0.1:3000`:
 
 ```sh
 PLAYWRIGHT_BASE_URL=http://127.0.0.1:3000 pnpm qa:motion
-uv run --with pillow python /Users/ceron/.codex/skills/animation-quality-gate/scripts/animation_contact_sheet.py \
+uv run --with pillow python <animation_contact_sheet.py> \
   --frames docs/qa/premium-motion-2026-08-31/{01-hero-settle,02-hero-parallax,03-branch-early,04-branch-mid,05-branch-late,06-branch-settle,07-branch-all,08-branch-reverse,09-world-handoff-early,10-world-handoff-mid,11-world-handoff-settle,12-observer-establish,13-observer-focus,14-observer-follow-through,15-observer-settle,16-reduced-motion}.png \
   --out-image docs/qa/premium-motion-2026-08-31/contact-sheet.png \
   --out-report docs/qa/premium-motion-2026-08-31/contact-sheet-report.json \

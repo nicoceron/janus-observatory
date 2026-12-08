@@ -1,6 +1,6 @@
 # Fixed-resolution optimization and live Cloudflare release
 
-Live: https://janus-observatory.nicocerond.workers.dev
+Live: https://janus-observatory.example
 
 Deployed version: `eefb2bef-619a-4635-9f78-af7d8d5bc9e9`, verified at 100% in Wrangler's deployment listing. Existing account remains on Workers Free ($0). No paid plan, storage service, AI provider or domain purchase was added. Direct upload publishes the current working checkout; the unrelated old Git build configuration remains documented in DEPLOY.md.
 

@@ -42,7 +42,7 @@ assets/sources/generated/scenarios/*.png
 docs/qa/fab-source-inspection/
 docs/qa/janus-fab-observer-v2/frame-*.png
 
-# Repo-local Codex home (auth.json, sessions, logs) - separate account for this repo
+# Local agent tool state
 .codex/
 
 # Recoverable Blender autosave and intermediate review frames stay local.
