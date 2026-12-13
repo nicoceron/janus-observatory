@@ -18,7 +18,7 @@ const HSTS = 'max-age=31536000; includeSubDomains';
 // Bounded per-isolate memory cache sitting in front of caches.default so warm isolate
 // hits serve with 0 subrequests and <0.2ms CPU instead of paying a Cache API subrequest.
 interface MemCacheEntry {
-  body: Uint8Array;
+  body: ArrayBuffer;
   status: number;
   statusText: string;
   headers: [string, string][];
@@ -50,7 +50,8 @@ function memCacheSet(key: string, entry: MemCacheEntry): void {
     MEM_CACHE.delete(key);
   }
   while (
-    (MEM_CACHE.size >= MEM_CACHE_MAX_ENTRIES || memCacheBytes + entry.body.byteLength > MEM_CACHE_MAX_TOTAL_BYTES) &&
+    (MEM_CACHE.size >= MEM_CACHE_MAX_ENTRIES ||
+      memCacheBytes + entry.body.byteLength > MEM_CACHE_MAX_TOTAL_BYTES) &&
     MEM_CACHE.size > 0
   ) {
     const oldestKey = MEM_CACHE.keys().next().value;
@@ -66,7 +67,18 @@ function memCacheSet(key: string, entry: MemCacheEntry): void {
 const PROBE_PATH_RE =
   /(?:^|\/)(?:\.env(?:\.[^/]*)?|\.git(?:\/|$)|\.aws(?:\/|$)|\.DS_Store|wp-login\.php|wp-admin(?:\/|$)|wp-content(?:\/|$)|wp-includes(?:\/|$)|xmlrpc\.php|phpmyadmin(?:\/|$)|cgi-bin(?:\/|$)|server-status(?:\.php)?)$|\.php$/i;
 
-const TRACKING_PARAMS = new Set(['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'fbclid', 'gclid', 'ref', 'mc_cid', 'mc_eid']);
+const TRACKING_PARAMS = new Set([
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+  'utm_term',
+  'utm_content',
+  'fbclid',
+  'gclid',
+  'ref',
+  'mc_cid',
+  'mc_eid',
+]);
 
 function hasOnlyTrackingQuery(url: URL): boolean {
   if (url.search === '') return true;
@@ -113,7 +125,8 @@ const worker = {
       if (memHit) {
         const headers = new Headers(memHit.headers);
         headers.set('X-Janus-Cache', 'MEM-HIT');
-        if (!headers.has('Strict-Transport-Security')) headers.set('Strict-Transport-Security', HSTS);
+        if (!headers.has('Strict-Transport-Security'))
+          headers.set('Strict-Transport-Security', HSTS);
         return new Response(request.method === 'HEAD' ? null : memHit.body, {
           status: memHit.status,
           statusText: memHit.statusText,
@@ -128,11 +141,12 @@ const worker = {
     if (cache && cacheKey && cacheKeyUrl) {
       const hit = await cache.match(cacheKey);
       if (hit) {
-        const bytes = new Uint8Array(await hit.arrayBuffer());
+        const bytes = await hit.arrayBuffer();
         const headers = new Headers(hit.headers);
         headers.delete('Content-Encoding');
         headers.delete('Content-Length');
-        if (!headers.has('Strict-Transport-Security')) headers.set('Strict-Transport-Security', HSTS);
+        if (!headers.has('Strict-Transport-Security'))
+          headers.set('Strict-Transport-Security', HSTS);
         headers.delete('X-Janus-Cache');
         memCacheSet(cacheKeyUrl, {
           body: bytes,
@@ -162,17 +176,14 @@ const worker = {
       headers.set('Strict-Transport-Security', HSTS);
     }
 
-    if (
-      cache &&
-      cacheKey &&
-      cacheKeyUrl &&
-      response.status === 200 &&
-      !headers.has('Set-Cookie')
-    ) {
-      const bytes = new Uint8Array(await response.arrayBuffer());
+    if (cache && cacheKey && cacheKeyUrl && response.status === 200 && !headers.has('Set-Cookie')) {
+      const bytes = await response.arrayBuffer();
       headers.delete('Content-Encoding');
       headers.delete('Content-Length');
-      headers.set('Cache-Control', 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400');
+      headers.set(
+        'Cache-Control',
+        'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400',
+      );
       const cacheHeaders = new Headers(headers);
       cacheHeaders.set('Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
       cacheHeaders.delete('X-Janus-Cache');
