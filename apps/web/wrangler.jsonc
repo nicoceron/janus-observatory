@@ -14,6 +14,13 @@
       "service": "janus-observatory",
     },
   ],
+  "cache": {
+    "enabled": true,
+  },
+  "exports": {
+    "default": { "type": "worker", "cache": { "enabled": false } },
+    "PageCache": { "type": "worker", "cache": { "enabled": true } },
+  },
   "vars": {
     "JANUS_CLOUDFLARE": "true",
     "JANUS_RESEARCH_PREVIEW_ENABLED": "false",
