@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 test('telescope passage is continuous and the closing Earth scrolls with its section', async ({
   page,
-}, info) => {
+}) => {
   test.setTimeout(90000);
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
@@ -11,6 +11,8 @@ test('telescope passage is continuous and the closing Earth scrolls with its sec
   });
   await page.getByRole('button', { name: 'Chapters', exact: true }).click();
   await page.getByRole('button', { name: '12 The other side', exact: true }).click();
+  // Until the jump arrives it owns the scroll position and can undo a scroll made here.
+  await expect(page.locator('[data-voyage]')).toHaveAttribute('data-anchor-travel', 'idle');
   const anchors = await page.evaluate(() =>
     ['observer', 'invisible'].map((id) => {
       const el = document.getElementById(id)!;
@@ -28,13 +30,13 @@ test('telescope passage is continuous and the closing Earth scrolls with its sec
     await expect
       .poll(async () => Number(await canvas.getAttribute('data-scene')))
       .toBeCloseTo(phase, 2);
-    await page.screenshot({ path: `docs/qa/telescope-flow/${info.project.name}-${phase}.png` });
     const travel = JSON.parse((await canvas.getAttribute('data-optical-travel'))!);
     if (phase === 13) expect(travel.telescopeVisible).toBe(false);
   }
   await expect(page.locator('[class*="targetReticle"]')).toHaveCount(0);
   await page.getByRole('button', { name: 'Chapters', exact: true }).click();
   await page.getByRole('button', { name: '16 Keep looking', exact: true }).click();
+  await expect(page.locator('[data-voyage]')).toHaveAttribute('data-anchor-travel', 'idle');
   await expect.poll(async () => Number(await canvas.getAttribute('data-scene'))).toBeCloseTo(16, 2);
   const start = await page.evaluate(() => scrollY);
   const positions: number[] = [];
@@ -60,9 +62,6 @@ test('telescope passage is continuous and the closing Earth scrolls with its sec
         return center[1] + el.getBoundingClientRect().top;
       }),
     );
-    await page.screenshot({
-      path: `docs/qa/telescope-flow/${info.project.name}-closing-${delta}.png`,
-    });
   }
   expect(positions[0] - positions[2]).toBeCloseTo(320, 0);
   expect(positions[0]).toBeCloseTo(positions[4], 0);

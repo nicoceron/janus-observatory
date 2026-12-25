@@ -5,12 +5,12 @@ import { allScenarioProfiles } from '../lib/canonical-core';
 import { systemPortrait } from '../lib/system-portrait';
 import { selectionName, systemSelections } from '../app/voyage/inspection';
 
-// The complete ten-world inspection sweep includes serial model preparation.
+// Inspecting a world includes serial model preparation.
 test.setTimeout(90000);
 
 test('full-motion story text stays out of planet and asset inspection and returns on close', async ({
   page,
-}, info) => {
+}) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/#s2');
   const canvas = page.locator('canvas');
@@ -34,7 +34,6 @@ test('full-motion story text stays out of planet and asset inspection and return
     await dialog.getByRole('button', { name, exact: true }).click();
     await expect(dialog.getByRole('heading', { name, exact: true })).toBeVisible();
     await expect.poll(paintedOpacity).toBe(0);
-    await page.screenshot({ path: `docs/qa/inspector-text/${info.project.name}-${name}.png` });
     expect(await page.evaluate(() => ({ y: scrollY, height: document.body.scrollHeight }))).toEqual(
       origin,
     );
@@ -68,40 +67,45 @@ async function enter(page: import('@playwright/test').Page, index = 0, isMobile 
   await expect(page.getByRole('dialog')).toBeVisible();
   return trigger;
 }
-test('every world can be inspected independently and closing restores the same story canvas and focus', async ({
-  page,
-  isMobile,
-}, info) => {
-  // Ten worlds rendered by WebKit's software WebGL in CI need more than three minutes.
-  test.setTimeout(info.project.name.includes('webkit') ? 360000 : 180000);
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
-  await expect(page.locator('[data-stage-status]')).toHaveAttribute('data-stage-status', 'ready', {
-    timeout: 30000,
-  });
-  const errors: string[] = [];
-  page.on('pageerror', (e) => errors.push(e.message));
-  const canvas = await page.locator('canvas').elementHandle();
-  for (let i = 0; i < 10; i++) {
-    const trigger = await enter(page, i, isMobile),
-      dialog = page.getByRole('dialog'),
-      system = systemPortrait(allScenarioProfiles[i]).art;
-    for (const id of systemSelections(system)) {
-      await dialog.getByRole('button', { name: selectionName(id), exact: true }).click();
-      await expect(page.locator('canvas')).toHaveAttribute('data-inspection', id);
-      await expect(
-        dialog.getByRole('heading', { name: selectionName(id), exact: true }),
-      ).toBeVisible();
+// Two neighbouring worlds per test, as in story-system.spec.ts.
+for (let start = 0; start < 10; start += 2)
+  test(`S${start + 1} and S${start + 2} can be inspected independently and closing restores the same story canvas and focus`, async ({
+    page,
+    isMobile,
+  }) => {
+    test.setTimeout(120000);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await expect(page.locator('[data-stage-status]')).toHaveAttribute(
+      'data-stage-status',
+      'ready',
+      {
+        timeout: 30000,
+      },
+    );
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    const canvas = await page.locator('canvas').elementHandle();
+    for (const i of [start, start + 1]) {
+      const trigger = await enter(page, i, isMobile),
+        dialog = page.getByRole('dialog'),
+        system = systemPortrait(allScenarioProfiles[i]).art;
+      for (const id of systemSelections(system)) {
+        await dialog.getByRole('button', { name: selectionName(id), exact: true }).click();
+        await expect(page.locator('canvas')).toHaveAttribute('data-inspection', id);
+        await expect(
+          dialog.getByRole('heading', { name: selectionName(id), exact: true }),
+        ).toBeVisible();
+      }
+      await expect(page.locator('canvas')).toHaveCount(1);
+      expect(await canvas?.evaluate((el) => el === document.querySelector('canvas'))).toBe(true);
+      await page.keyboard.press('Escape');
+      await expect(dialog).toHaveCount(0);
+      await expect(trigger).toBeFocused();
+      await expect(page.locator('canvas')).toHaveAttribute('data-scene', `${i + 2}.000`);
     }
-    await expect(page.locator('canvas')).toHaveCount(1);
-    expect(await canvas?.evaluate((el) => el === document.querySelector('canvas'))).toBe(true);
-    await page.keyboard.press('Escape');
-    await expect(dialog).toHaveCount(0);
-    await expect(trigger).toBeFocused();
-    await expect(page.locator('canvas')).toHaveAttribute('data-scene', `${i + 2}.000`);
-  }
-  expect(errors).toEqual([]);
-});
+    expect(errors).toEqual([]);
+  });
 test('explorer keyboard loop, model controls and accessible dialog work', async ({
   page,
   isMobile,
