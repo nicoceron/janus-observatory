@@ -44,12 +44,20 @@ Execute the assigned work directly. Make reasonable in-scope assumptions, docume
 - Story steps declare complete target states so backscroll, fast scroll, and jumps are deterministic.
 - Honor the payload, Core Web Vitals, frame-rate, cleanup, and asset-staging budgets in the master plan.
 
+## Running a local copy
+
+- `pnpm install && pnpm dev` starts the full site from a fresh checkout. It needs no secrets, database or
+  Python; the research assistant stays off without provider keys.
+- Several checkouts can run at once: a busy port 3000 moves to the next free one, and the address is printed.
+- `pnpm test:e2e` builds and serves its own copy on port 3100. Set `JANUS_E2E_PORT` to run it from two
+  checkouts at the same time.
+
 ## Agent ownership and coordination
 
 - Work only in the files/packages named by the task.
 - Shared schema or dependency changes require an accompanying decision note in the task handoff.
 - Do not overwrite unrelated or user-owned changes.
-- Feature owners write the relevant unit/integration tests; quality agents verify rather than silently redesigning features.
+- Feature owners cover new behavior with end-to-end tests and keep the existing calculation, data, rights, and privacy tests passing; quality agents verify rather than silently redesigning features.
 - Handoffs must list changed files, verification performed, assumptions, source/data versions, and remaining risks.
 
 ## Completion checklist
