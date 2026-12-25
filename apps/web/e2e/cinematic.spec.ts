@@ -1,5 +1,4 @@
 import { expect, test } from '@playwright/test';
-import { mkdir } from 'node:fs/promises';
 import { allScenarioProfiles } from '../lib/canonical-core';
 import { systemPortrait } from '../lib/system-portrait';
 
@@ -15,9 +14,12 @@ async function indexJump(page: import('@playwright/test').Page, label: string, i
   await expect(page.locator('[data-voyage]')).toHaveAttribute('data-active-chapter', id);
 }
 
-test('one canvas survives every world, reverse jumps, and the observer', async ({
-  page,
-}, testInfo) => {
+/** A chapter turns active halfway through the travel; its links take focus once it has arrived. */
+async function settled(page: import('@playwright/test').Page) {
+  await expect(page.locator('[data-voyage]')).toHaveAttribute('data-anchor-travel', 'idle');
+}
+
+test('one canvas survives every world, reverse jumps, and the observer', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
@@ -30,15 +32,8 @@ test('one canvas survives every world, reverse jumps, and the observer', async (
     timeout: 30000,
   });
   const canvas = await page.locator('canvas').elementHandle();
-  for (const [index, id] of [
-    [2, 's1'],
-    [5, 's4'],
-    [10, 's9'],
-    [11, 's10'],
-    [2, 's1'],
-    [12, 'observer'],
-    [13, 'invisible'],
-  ] as const) {
+  const worlds = Array.from({ length: 10 }, (_, i) => [i + 2, `s${i + 1}`] as const);
+  for (const [index, id] of [...worlds, [2, 's1'], [12, 'observer'], [13, 'invisible']] as const) {
     const label =
       id === 'observer'
         ? 'The other side'
@@ -50,8 +45,6 @@ test('one canvas survives every world, reverse jumps, and the observer', async (
     expect(await canvas?.evaluate((el) => el === document.querySelector('canvas'))).toBe(true);
   }
   expect(errors).toEqual([]);
-  if (testInfo.project.name === 'chromium')
-    await page.screenshot({ path: 'docs/qa/spatial-systems/eyepiece.png' });
 });
 
 test('the telescope can be entered, exited, and reversed during travel', async ({ page }) => {
@@ -60,6 +53,7 @@ test('the telescope can be entered, exited, and reversed during travel', async (
     timeout: 30000,
   });
   await indexJump(page, '12 The other side', 'observer');
+  await settled(page);
   const enter = page.getByRole('link', { name: 'Look through the telescope', exact: true });
   await enter.focus();
   await page.keyboard.press('Enter');
@@ -94,6 +88,7 @@ test('observer continues moving while scroll stays still', async ({ page }, test
     timeout: 30000,
   });
   await indexJump(page, '12 The other side', 'observer');
+  await settled(page);
   const y = await page.evaluate(() => scrollY);
   const first = await page.locator('canvas').screenshot();
   await page.waitForTimeout(1300);
@@ -121,7 +116,7 @@ for (let start = 0; start < compositionEntries.length; start += 4) {
   const entries = compositionEntries.slice(start, start + 4);
   test(`desktop and mobile compositions stay readable from ${entries[0][0]} to ${entries.at(-1)![0]}`, async ({
     page,
-  }, testInfo) => {
+  }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
     await expect(page.locator('[data-stage-status]')).toHaveAttribute(
@@ -131,7 +126,6 @@ for (let start = 0; start < compositionEntries.length; start += 4) {
         timeout: 30000,
       },
     );
-    await mkdir('docs/qa/spatial-systems', { recursive: true });
     for (const [id, label] of entries) {
       await indexJump(page, label, id);
       if (/^s\d+$/.test(id)) {
@@ -150,11 +144,6 @@ for (let start = 0; start < compositionEntries.length; start += 4) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
         true,
       );
-      if (testInfo.project.name === 'chromium' || testInfo.project.name === 'mobile-chromium') {
-        await page.screenshot({
-          path: `docs/qa/spatial-systems/${testInfo.project.name}-${id}.png`,
-        });
-      }
     }
   });
 }
