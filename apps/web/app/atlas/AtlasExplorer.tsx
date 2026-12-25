@@ -3,9 +3,10 @@
 import { max, scaleLog } from 'd3';
 import type { SourceRef, Sourced } from '@janus/domain';
 import Link from '../components/AppLink';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { useMemo, type CSSProperties } from 'react';
 
+import { currentChoices, replaceParams } from '../../lib/address-state';
 import {
   allScenarioProfiles,
   instrumentCopy,
@@ -138,8 +139,6 @@ function ProvenancedCell({ value, sourceRefs }: { value: string; sourceRefs: Sou
 }
 
 export function AtlasExplorer() {
-  const router = useRouter();
-  const pathname = usePathname();
   const searchParams = useSearchParams();
   const selectedIds = validScenarioIds(searchParams.get('compare'));
   const lens = normalizeLensKey(searchParams.get('lens'));
@@ -148,21 +147,13 @@ export function AtlasExplorer() {
     [selectedIds],
   );
 
-  function replaceParams(updates: Record<string, string | undefined>) {
-    const next = new URLSearchParams(searchParams.toString());
-    for (const [name, value] of Object.entries(updates)) {
-      if (value) next.set(name, value);
-      else next.delete(name);
-    }
-    router.replace(`${pathname}?${next.toString()}`, { scroll: false });
-  }
-
   function toggleScenario(id: ScenarioId) {
-    const next = selectedIds.includes(id)
-      ? selectedIds.filter((candidate) => candidate !== id)
-      : selectedIds.length < maxComparisons
-        ? [...selectedIds, id]
-        : selectedIds;
+    const current = validScenarioIds(currentChoices().get('compare'));
+    const next = current.includes(id)
+      ? current.filter((candidate) => candidate !== id)
+      : current.length < maxComparisons
+        ? [...current, id]
+        : current;
     replaceParams({ compare: next.length > 0 ? next.join(',') : undefined });
   }
 

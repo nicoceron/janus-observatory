@@ -178,6 +178,49 @@ test.describe('Atlas analytical controls', () => {
   });
 });
 
+test.describe('Choices on a slow connection', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.route(/[?&]_rsc=/, async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 2_000));
+      await route.continue();
+    });
+  });
+
+  test('the Atlas keeps every future picked in quick succession', async ({ page }) => {
+    await page.goto('/atlas?compare=S5');
+    await expect(page.getByText('1 of 3 selected')).toBeVisible();
+    const future = (id: string) =>
+      page.getByRole('article').filter({ has: page.getByText(id, { exact: true }) });
+
+    await future('S4').getByRole('button', { name: 'Compare' }).click();
+    await future('S9').getByRole('button', { name: 'Compare' }).click();
+    await expect(page.getByText('3 of 3 selected')).toBeVisible({ timeout: 1_500 });
+    expect(new URL(page.url()).searchParams.get('compare')).toBe('S5,S4,S9');
+
+    await future('S9').getByRole('link', { name: 'Explore' }).click();
+    await expect(page).toHaveURL(/\/atlas\/s9$/);
+    await page.goBack();
+    await expect(page.getByRole('table', { name: 'Comparing S5, S4, S9' })).toBeVisible();
+  });
+
+  test('the Observatory keeps a future and an instrument picked in quick succession', async ({
+    page,
+  }) => {
+    await page.goto('/observatory?scenario=S1');
+    const future = page.getByRole('button', { name: /^S4:/ });
+    const instrument = page.getByRole('button', { name: /Infrared telescope array/ });
+
+    await future.click();
+    await instrument.click();
+    await expect(future).toHaveAttribute('aria-pressed', 'true', { timeout: 1_500 });
+    await expect(instrument).toHaveAttribute('aria-pressed', 'true');
+    expect(Object.fromEntries(new URL(page.url()).searchParams)).toEqual({
+      scenario: 'S4',
+      instrument: 'large_interferometer_for_exoplanets',
+    });
+  });
+});
+
 test.describe('Methods validation disclosure', () => {
   test('bounds the independent report and serves the manifest-verified artifact', async ({
     page,

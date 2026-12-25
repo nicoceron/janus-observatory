@@ -4,9 +4,10 @@ import type { Sourced } from '@janus/domain/evidence';
 import { observingMissionIds, type ObservingMissionId } from '@janus/domain/scientific-dataset';
 import { scaleLinear, scaleLog, scalePoint } from 'd3';
 import Link from '../components/AppLink';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useRef, type CSSProperties } from 'react';
 
+import { replaceParams } from '../../lib/address-state';
 import {
   allScenarioProfiles,
   earthAtmosphere,
@@ -400,8 +401,6 @@ function AssumptionValue({ field }: { field: Sourced<string> }) {
 }
 
 export function ObservatoryExplorer() {
-  const router = useRouter();
-  const pathname = usePathname();
   const searchParams = useSearchParams();
   const reducedMotion = useReducedMotionPreference();
   const scenarioValue = searchParams.get('scenario');
@@ -434,14 +433,6 @@ export function ObservatoryExplorer() {
   );
   const observation = profile.observations.find(({ id }) => id === instrumentId)!;
 
-  function replaceParams(updates: Record<string, string | undefined>) {
-    const next = new URLSearchParams(searchParams.toString());
-    for (const [name, value] of Object.entries(updates)) {
-      if (value) next.set(name, value);
-      else next.delete(name);
-    }
-    router.replace(`${pathname}?${next.toString()}`, { scroll: false });
-  }
   function replaceParam(name: 'scenario' | 'instrument' | 'view', value?: string) {
     replaceParams({ [name]: value });
   }
