@@ -19,6 +19,12 @@ const webkitCiIgnore = process.env.CI
     ]
   : [];
 
+// The CI container has no GPU. Chromium's bundled software renderer takes twice as long there as
+// Mesa's, which Firefox and WebKit already use.
+const chromiumOnCi = process.env.CI
+  ? { launchOptions: { args: ['--use-gl=angle', '--use-angle=gl', '--ignore-gpu-blocklist'] } }
+  : {};
+
 export default defineConfig({
   testDir: './apps/web/e2e',
   fullyParallel: true,
@@ -31,9 +37,10 @@ export default defineConfig({
   },
   use: {
     baseURL,
-    trace: 'retain-on-failure',
+    // Recording competes with software WebGL for the runner's cores, so CI records only the retry.
+    trace: process.env.CI ? 'on-first-retry' : 'retain-on-failure',
     screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
+    video: process.env.CI ? 'on-first-retry' : 'retain-on-failure',
   },
   webServer: {
     command: `pnpm --filter @janus/web build && pnpm --filter @janus/web start --hostname 127.0.0.1 --port ${port}`,
@@ -48,7 +55,7 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: { ...devices['Desktop Chrome'], ...chromiumOnCi },
     },
     {
       name: 'firefox',
@@ -61,7 +68,7 @@ export default defineConfig({
     },
     {
       name: 'mobile-chromium',
-      use: { ...devices['Pixel 7'] },
+      use: { ...devices['Pixel 7'], ...chromiumOnCi },
     },
     {
       name: 'mobile-webkit',

@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { storyHandoff } from './helpers/story-handoff';
 test('companions emerge continuously behind Earth across the old midpoint and retrace on backscroll', async ({
   page,
-}, info) => {
+}) => {
   test.setTimeout(90000);
   await page.goto('/');
   await expect(page.locator('[data-stage-status]')).toHaveAttribute('data-stage-status', 'ready', {
@@ -10,6 +10,8 @@ test('companions emerge continuously behind Earth across the old midpoint and re
   });
   await page.getByRole('button', { name: 'Chapters', exact: true }).click();
   await page.getByRole('button', { name: '03 S2 Wild West', exact: true }).click();
+  // Until the jump arrives it owns the scroll position and can undo a scroll made here.
+  await expect(page.locator('[data-voyage]')).toHaveAttribute('data-anchor-travel', 'idle');
   const anchors = await storyHandoff(page, 's2', 's3');
   const canvas = page.locator('canvas');
   const samples: { phase: number; reveal: number; position: number[] }[] = [];
@@ -37,10 +39,6 @@ test('companions emerge continuously behind Earth across the old midpoint and re
     expect(moon.visible).toBe(true);
     expect(moon.hasEarth).toBe(true);
     samples.push({ phase, reveal: moon.reveal, position: moon.position });
-    if (info.project.name === 'chromium')
-      await page.screenshot({
-        path: `docs/qa/organic-reveal/frame-${samples.length}-${phase}.png`,
-      });
     expect(await canvas.count()).toBe(1);
   }
   expect(samples[0].reveal).toBeLessThan(0.1);

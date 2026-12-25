@@ -4,7 +4,7 @@ import { activateSpatialTarget } from './helpers/spatial-input';
 test('story cleanup keeps full animation, spatial exploration and a quiet interface', async ({
   page,
   isMobile,
-}, info) => {
+}) => {
   test.setTimeout(90000);
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
@@ -31,7 +31,6 @@ test('story cleanup keeps full animation, spatial exploration and a quiet interf
   ]) {
     await expect(page.getByText(text, { exact: true })).toHaveCount(0);
   }
-  await page.screenshot({ path: `docs/qa/story-cleanup/${info.project.name}-hero.png` });
   await page.getByRole('button', { name: 'Chapters', exact: true }).click();
   await page.getByRole('button', { name: '04 S3 Golden Age', exact: true }).click();
   await expect
@@ -39,7 +38,6 @@ test('story cleanup keeps full animation, spatial exploration and a quiet interf
     .toBeCloseTo(4, 2);
   const region = page.getByLabel('Explore S3 models', { exact: true });
   await expect(region.getByRole('button')).toHaveCount(5);
-  await page.screenshot({ path: `docs/qa/story-cleanup/${info.project.name}-s3.png` });
   const luna = region.getByRole('button', { name: 'Inspect Luna', exact: true });
   await activateSpatialTarget(page, luna, isMobile);
   await expect(
@@ -57,7 +55,6 @@ test('story cleanup keeps full animation, spatial exploration and a quiet interf
   const before = await page.locator('canvas').screenshot();
   await page.waitForTimeout(400);
   expect(before.equals(await page.locator('canvas').screenshot())).toBe(false);
-  await page.screenshot({ path: `docs/qa/story-cleanup/${info.project.name}-observer.png` });
   await page.getByRole('link', { name: 'Look through the telescope', exact: true }).click();
   await expect(page.locator('canvas')).toHaveAttribute('data-optical-view', 'eyepiece');
   await expect(page.locator('canvas')).toHaveCount(1);
