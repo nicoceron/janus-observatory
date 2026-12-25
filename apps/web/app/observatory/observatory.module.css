@@ -23,12 +23,6 @@
   padding: clamp(22px, 3vw, 36px);
 }
 
-.kicker {
-  color: var(--signal);
-  font-size: 0.8125rem;
-  margin: 0 0 10px;
-}
-
 .consoleHeader h2 {
   font-size: clamp(2rem, 3.4vw, 3.4rem);
   font-weight: 350;
@@ -923,17 +917,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :global(html:not([data-motion='full'])) .targetField::before {
-    transform: none;
-  }
-
   :global(html:not([data-motion='full'])) .scenarioPoint {
     transition: none;
   }
-}
-
-:global(html[data-motion='reduced']) .targetField::before {
-  transform: none;
 }
 
 :global(html[data-motion='reduced']) .scenarioPoint {

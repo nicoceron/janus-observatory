@@ -82,17 +82,6 @@
 .copy h2 em {
   color: var(--world-color, var(--cream));
 }
-.copy .kicker,
-.sectionIntro .kicker,
-.kicker {
-  font-family: var(--font-body);
-  font-variant-numeric: tabular-nums;
-  font-size: 14px;
-  line-height: 1.6;
-  letter-spacing: 0.01em;
-  color: #bcc9b5;
-  margin: 0 0 32px;
-}
 .copy .lede {
   font-size: 21px;
   line-height: 1.5;
@@ -151,15 +140,6 @@
   max-width: 330px;
   color: #b8bebb;
 }
-.liveDot {
-  display: inline-block;
-  width: 5px;
-  height: 5px;
-  margin-right: 10px;
-  border-radius: 50%;
-  background: var(--signal);
-  box-shadow: 0 0 15px #c9e5a855;
-}
 .begin {
   display: inline-flex;
   align-items: center;
@@ -194,46 +174,6 @@
   letter-spacing: 0.01em;
   color: var(--dim);
   margin-top: 7px;
-}
-.heroCoordinates {
-  position: absolute;
-  right: 4.5vw;
-  bottom: 108px;
-  display: flex;
-  gap: 20px;
-  color: #a7afb0;
-  font-family: var(--font-body);
-  font-variant-numeric: tabular-nums;
-  font-size: 14px;
-  letter-spacing: 0.01em;
-}
-.heroCaption {
-  position: absolute;
-  right: 9%;
-  top: 72%;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  color: #adb8bc;
-  font-family: var(--font-body);
-  font-variant-numeric: tabular-nums;
-  font-size: 14px;
-  line-height: 1.7;
-}
-.heroCaption i {
-  width: 64px;
-  height: 1px;
-  background: #acb8bb66;
-}
-.visualNote {
-  position: absolute;
-  bottom: 13%;
-  right: 9%;
-  font-family: var(--font-body);
-  font-variant-numeric: tabular-nums;
-  font-size: 14px;
-  letter-spacing: 0.01em;
-  color: #a4afae;
 }
 .worldIndex {
   display: flex;
@@ -342,75 +282,6 @@
   letter-spacing: 0.01em;
   color: #a7afad;
 }
-.systemLabels {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  pointer-events: none;
-}
-.systemLabel {
-  position: absolute;
-  top: 0;
-  left: 0;
-  opacity: 0;
-  color: #c0ccc3;
-  font-size: 11px;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-  text-shadow:
-    0 1px 5px #050709,
-    0 0 9px #050709;
-  will-change: transform;
-}
-.systemLabel span::before {
-  content: '';
-  display: inline-block;
-  width: 9px;
-  height: 1px;
-  background: #bdc8b570;
-  margin-right: 5px;
-  vertical-align: middle;
-}
-.systemFootprint {
-  border-top: 1px solid #c1c6b51f;
-  margin-top: 18px;
-  padding-top: 12px;
-  font-family: var(--font-body);
-  font-variant-numeric: tabular-nums;
-}
-.systemFootprint > span {
-  color: #a7b2a5;
-  font-size: 13px;
-  letter-spacing: 0.01em;
-}
-.systemFootprint p,
-.systemFootprint small {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 13px;
-  margin: 7px 0 0;
-  line-height: 1.5;
-}
-.systemFootprint p a {
-  color: var(--world-color);
-  font-size: 13px;
-  text-decoration: none;
-}
-.systemFootprint small a {
-  color: #a8b6b0;
-  font-size: 13px;
-  text-decoration: none;
-}
-.systemFootprint a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 28px;
-  min-width: 24px;
-}
-.systemFootprint a:hover {
-  color: #eeeadb;
-  text-decoration: underline;
-}
 
 .opticalChapter .textLink {
   display: block;
@@ -443,9 +314,6 @@
   column-gap: 50px;
   align-items: end;
   margin-bottom: 70px;
-}
-.sectionIntro .kicker {
-  grid-column: 1/-1;
 }
 .sectionIntro h2 {
   font-size: clamp(38px, 4vw, 60px);
@@ -795,12 +663,6 @@
   color: #cad7c3;
   text-decoration: none;
 }
-.footer .releaseNote {
-  font-family: var(--font-body);
-  font-variant-numeric: tabular-nums;
-  font-size: 14px;
-  margin: 25px 0;
-}
 
 .reading .stage {
   display: none;
@@ -817,10 +679,7 @@
   width: 100%;
   max-width: 750px;
 }
-.reading .heroCoordinates,
-.reading .heroCaption,
-.reading .worldAnnotation,
-.reading .visualNote {
+.reading .worldAnnotation {
   display: none;
 }
 .reading .copy > p {
@@ -866,10 +725,6 @@
   }
   .heroCopy {
     width: 70%;
-  }
-  .heroCoordinates {
-    gap: 15px;
-    font-size: 13px;
   }
   .worldLinks a {
     font-size: 13px;
@@ -923,9 +778,6 @@
   .copy .lede {
     font-size: 19px;
   }
-  .copy .kicker {
-    font-size: 13px;
-  }
   .copy .highlight {
     font-size: 14px;
     margin-top: 20px;
@@ -943,10 +795,6 @@
     line-height: 0.86;
     margin-top: 22px;
   }
-  .hero .kicker {
-    font-size: 13px;
-    letter-spacing: 0.01em;
-  }
   .heroQuestion {
     font-size: 20px;
     margin-top: 36svh;
@@ -955,19 +803,6 @@
   .heroDescription {
     max-width: 265px;
     font-size: 14px;
-  }
-  .heroCaption {
-    display: none;
-  }
-  .heroCoordinates {
-    bottom: 100px;
-    left: 25px;
-    right: auto;
-    gap: 18px;
-    font-size: 13px;
-  }
-  .heroCoordinates span:last-child {
-    display: none;
   }
   .begin {
     margin-top: 20px;
@@ -1016,12 +851,6 @@
     padding-top: 30px;
     display: none;
   }
-  .visualNote {
-    bottom: auto;
-    right: 25px;
-    top: 43svh;
-    font-size: 13px;
-  }
   .worldChapter,
   .observerChapter,
   .opticalChapter {
@@ -1039,10 +868,6 @@
   .sectionIntro {
     display: block;
     margin-bottom: 45px;
-  }
-  .sectionIntro .kicker {
-    font-size: 13px;
-    margin-bottom: 24px;
   }
   .sectionIntro h2 {
     font-size: 38px;
@@ -1168,9 +993,6 @@
   .footer nav a {
     font-size: 13px;
   }
-  .footer .releaseNote {
-    font-size: 13px;
-  }
 
   .reading .chapter,
   .reading .fullChapter {
@@ -1209,9 +1031,7 @@
   .copy {
     width: 100%;
   }
-  .worldAnnotation,
-  .heroCoordinates,
-  .heroCaption {
+  .worldAnnotation {
     display: none;
   }
   .experience {
@@ -1230,71 +1050,6 @@
 }
 
 /* Each body gets an uninterrupted portrait; the explorer uses the existing spatial canvas. */
-.worldExplore {
-  margin: 18px 0;
-}
-.exploreMain {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 28px;
-  width: 100%;
-  padding: 13px 0;
-  border: 0;
-  border-block: 1px solid #a0b5a740;
-  background: none;
-  color: #d9eac9;
-  font: 12px var(--font-body);
-  text-align: left;
-}
-.exploreMain span {
-  font-size: 19px;
-}
-.worldDestinations {
-  display: block;
-  margin-bottom: 8px;
-}
-.worldDestinations > span {
-  display: block;
-  font-size: 11px;
-  letter-spacing: 0.01em;
-  color: #a9b5af;
-  margin: 0 0 7px;
-}
-.worldDestinations > div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 6px;
-}
-.worldDestinations button {
-  border: 0;
-  border-bottom: 1px solid transparent;
-  background: none;
-  color: #c4d3c8;
-  font: 12px var(--font-body);
-  min-height: 32px;
-  padding: 6px 7px;
-}
-.worldDestinations button[aria-pressed='true'] {
-  color: #e0eccb;
-  border-color: #c3d5ad;
-  background: #b0c6a010;
-}
-.worldDestinations button:hover {
-  color: #f2f1dc;
-  background: #b0c6a018;
-}
-.exploreMain .exploreSubject {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  font-size: 14px;
-}
-.chapter[data-world] .exploreMain .exploreSubject small {
-  display: inline;
-  font: 12px var(--font-body);
-  color: #b5c2b5;
-}
 .chapter[data-world] .worldAnnotation {
   top: calc(50% + 25svh);
   right: 5%;
@@ -1540,26 +1295,6 @@
   .chapter[data-world] .worldAnnotation > p {
     display: none;
   }
-  .worldExplore {
-    margin: 0;
-  }
-  .exploreMain {
-    padding: 9px 0;
-    font-size: 13px;
-  }
-  .worldDestinations {
-    display: block;
-    margin-bottom: 4px;
-  }
-  .worldDestinations button {
-    font-size: 13px;
-    min-height: 32px;
-    padding: 6px;
-  }
-  .worldDestinations > span {
-    font-size: 13px;
-    margin-bottom: 5px;
-  }
   .worldChapter:has([data-has-system='true']) {
     padding-top: 64svh;
   }
@@ -1640,9 +1375,6 @@
 .chapter[data-world] .worldAnnotation {
   top: calc(50% + 27svh);
 }
-.chapter[data-world] .worldExplore {
-  margin: 8px 0;
-}
 @media (max-width: 760px) {
   .chapter[data-world] .worldAnnotation {
     position: absolute;
@@ -1700,9 +1432,6 @@
   }
   .chapter[data-world] .worldAnnotation {
     top: calc(50% + 25svh);
-  }
-  .worldDestinations > span {
-    display: none;
   }
 }
 

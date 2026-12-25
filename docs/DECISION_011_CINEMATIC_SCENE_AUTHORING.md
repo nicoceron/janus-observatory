@@ -1,5 +1,8 @@
 # Decision 011 — Authored cinematic scene pipeline
 
+> The Remotion review workspace described below was removed on 2026-12-24. Nothing has written to the
+> two folders it renders from since 2026-09-08. Its last version is in commit `9a36cb9`.
+
 Date: 2026-09-04
 Status: accepted for implementation following the user's instruction to execute the rebuild plan
 

@@ -95,8 +95,6 @@ export const ReviewerRecordSchema = z
     }
   });
 
-export type ReviewerRecord = z.infer<typeof ReviewerRecordSchema>;
-
 export type ReleaseFinding = {
   severity: 'warning' | 'error';
   code: string;

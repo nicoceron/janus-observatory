@@ -43,12 +43,3 @@ The editable Blender source, uncompressed GLB, and generated shot metadata are r
 The public derivative uses Meshopt with 16-bit positions and 12-bit normal/weight precision;
 no mesh simplification is applied. Rendered posters use the authored camera views. Their
 reference Earth uses the separately admitted Solar System Scope base image (CC BY 4.0) and requires its existing credit.
-
-## Review workspace
-
-`media/cinematic-review` is an isolated Remotion project, not a production dependency.
-It assembles actual browser captures and the authored Blender frames for review. Remotion
-4.0.520's [license](https://www.remotion.dev/docs/license/pricing) permits individuals and
-organizations of up to three people to use the free license; a larger organization must
-confirm its appropriate company license before adopting this tooling. No paid license,
-Firefly generation, upload, or video-credit purchase is part of this implementation.

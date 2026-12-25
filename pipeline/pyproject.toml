@@ -5,7 +5,6 @@ description = "Reproducible ingestion and normalization for Janus Observatory."
 requires-python = ">=3.12"
 dependencies = [
   "httpx>=0.28,<1",
-  "polars>=1.35,<2",
   "pydantic>=2.12,<3",
   "pypdf>=6.1,<7",
 ]

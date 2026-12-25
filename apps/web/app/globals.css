@@ -3,11 +3,8 @@
   --ink-soft: #b9c4bd;
   --muted: #94a39b;
   --night: #080c10;
-  --night-soft: #0a1714;
   --acid: #d0dfbe;
   --line: rgba(207, 231, 215, 0.16);
-  --paper: #0d1721;
-  --paper-ink: #e3eaf0;
   --font-body: 'Hanken Grotesk', system-ui, sans-serif;
   --font-display: 'Janus Display Fallback', Arial, sans-serif;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -32,8 +29,6 @@ html {
   scroll-behavior: smooth;
 }
 body {
-  /* Resolved here, where next/font defines the family variables. */
-  --font-mono: var(--font-body);
   margin: 0;
   background: var(--night);
   color: var(--ink);
@@ -196,16 +191,6 @@ html[data-motion='reduced'] *::after {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
-}
-:root {
-  --observatory-glass: rgba(4, 13, 11, 0.82);
-  --observatory-glass-strong: rgba(3, 11, 9, 0.94);
-  --observatory-hairline: rgba(218, 235, 225, 0.14);
-  --observatory-highlight: rgba(238, 248, 241, 0.22);
-  --observatory-shadow: 0 32px 100px rgba(0, 0, 0, 0.52);
-  --observatory-shadow-soft: 0 18px 56px rgba(0, 0, 0, 0.3);
-  --observatory-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --observatory-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 html {
