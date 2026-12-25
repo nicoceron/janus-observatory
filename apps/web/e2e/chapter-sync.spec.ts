@@ -3,9 +3,9 @@ import { expect, test } from '@playwright/test';
 test('scenario copy and worlds share arrivals, holds and reverse transitions', async ({
   page,
   isMobile,
-}, info) => {
-  // Eleven forward/reverse samples plus diagnostic captures use one WebGL
-  // context; allow a bounded minute on Safari's software renderer.
+}) => {
+  // Eleven forward/reverse samples use one WebGL context; allow a bounded minute on Safari's
+  // software renderer.
   test.setTimeout(60000);
   await page.goto('/#s3');
   const canvas = page.locator('canvas');
@@ -26,7 +26,6 @@ test('scenario copy and worlds share arrivals, holds and reverse transitions', a
     await page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), y);
     await expect(canvas).toHaveAttribute('data-scene', '4.000');
     await expect(copy).toBeVisible();
-    await page.screenshot({ path: `docs/qa/chapter-sync/${info.project.name}-reading.png` });
   } else {
     const anchor = await page
       .locator('#s4')
@@ -69,10 +68,6 @@ test('scenario copy and worlds share arrivals, holds and reverse transitions', a
           }),
         ).toBeLessThan(1);
       }
-      if ([0, 0.25, 0.55, 0.75, 1].includes(fraction))
-        await page.screenshot({
-          path: `docs/qa/chapter-sync/${info.project.name}-${fraction}.png`,
-        });
     }
     await expect(page.locator('#s4 [data-chapter-copy]')).toHaveAttribute('inert', '');
     await expect(page.locator('#s3 [data-chapter-copy]')).not.toHaveAttribute('inert', '');

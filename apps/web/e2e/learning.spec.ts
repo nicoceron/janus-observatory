@@ -113,9 +113,7 @@ test('quantity tokens explain their model reference and retain the exact values'
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-test('new learning surfaces reflow at 320px without horizontal overflow', async ({
-  page,
-}, testInfo) => {
+test('new learning surfaces reflow at 320px without horizontal overflow', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 });
   const routes = [
     ['/observatory?lesson=predict&scenario=S9', 'What could an alien observer notice?'],
@@ -135,10 +133,5 @@ test('new learning surfaces reflow at 320px without horizontal overflow', async 
     }));
     expect(dimensions.viewport).toBe(320);
     expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
-    if (testInfo.project.name === 'chromium') {
-      await region.screenshot({
-        path: `docs/qa/observer-learning/${route!.startsWith('/atlas') ? 'mobile-energy' : route!.includes('compare') ? 'mobile-comparison' : 'mobile-choice'}.png`,
-      });
-    }
   }
 });

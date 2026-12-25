@@ -1,8 +1,12 @@
 import { expect, test } from '@playwright/test';
 
-test('model loading works without compression streams or background workers', async ({ page }) => {
-  // Without a worker the exports decode on the main thread; software WebGL on CI needs longer
-  // than the default five seconds, so these waits match the other model specs.
+test('model loading works without compression streams or background workers', async ({
+  page,
+  browserName,
+}) => {
+  // Without a worker the exports decode on the main thread, which software-rendered WebKit rarely
+  // frees while the portrait animates. A still portrait leaves it the time.
+  if (browserName === 'webkit') await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.addInitScript(() => {
     Object.defineProperty(window, 'DecompressionStream', { value: undefined });
     Object.defineProperty(window, 'Worker', { value: undefined });
