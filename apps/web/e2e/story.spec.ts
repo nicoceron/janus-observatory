@@ -1,5 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
 
+// On CI, WebKit draws the story in software and can need 20 seconds for one of these tests.
+test.setTimeout(60000);
+
 export async function jump(page: Page, label: string, id: string) {
   await page.getByRole('button', { name: 'Chapters', exact: true }).click();
   await page
