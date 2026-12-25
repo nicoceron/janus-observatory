@@ -26,8 +26,6 @@ export const ResearchDomainToolNameSchema = z.enum([
   'run_independent_collapse_model',
 ]);
 
-export type ResearchDomainToolName = z.infer<typeof ResearchDomainToolNameSchema>;
-
 export const ResearchDomainToolCallSchema = z.discriminatedUnion('name', [
   z.object({
     name: z.literal('get_scenario'),

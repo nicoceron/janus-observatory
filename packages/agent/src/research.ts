@@ -69,7 +69,6 @@ export const ResearchAnswerSchema = z.object({
 
 export type CorpusChunk = z.infer<typeof CorpusChunkSchema>;
 export type ResearchCorpus = z.infer<typeof ResearchCorpusSchema>;
-export type ResearchRequest = z.infer<typeof ResearchRequestSchema>;
 export type ResearchCitation = z.infer<typeof ResearchCitationSchema>;
 export type ResearchAnswer = z.infer<typeof ResearchAnswerSchema>;
 

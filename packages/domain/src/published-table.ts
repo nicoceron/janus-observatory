@@ -75,5 +75,3 @@ export const PublishedNumericTableSchema = z
       }
     }
   });
-
-export type PublishedNumericTable = z.infer<typeof PublishedNumericTableSchema>;

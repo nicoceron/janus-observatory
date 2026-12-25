@@ -360,8 +360,7 @@ verify resource cleanup across repeated scene/mode transitions.
 For implementation acceptance, run relevant formatting, lint, types, unit/integration,
 Python/data, asset/source/link, build, bundle, and browser checks. The repository's
 `pnpm check` is the full local aggregate; `pnpm test:e2e`, fresh visual captures, and
-continuous motion/performance review are additional gates. Extend `qa:motion` rather
-than accepting its current pixel-difference summary as an aesthetic verdict.
+continuous motion/performance review are additional gates.
 
 ## 12. Implementation handoff
 

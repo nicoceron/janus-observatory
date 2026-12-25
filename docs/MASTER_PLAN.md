@@ -53,7 +53,7 @@ The product must never describe the scenarios as forecasts, probabilities, ranki
 - A small native `IntersectionObserver` scrolly system with CSS `position: sticky`.
 - GSAP as the single animation/tweening system; no ScrollTrigger, Scrollama, Framer Motion, or smooth-scroll dependency in the baseline.
 - CSS Modules plus semantic CSS custom properties and design tokens; no generic dashboard shell.
-- Python ingestion pipeline using `uv`, PDF extraction tools, Pydantic, and Polars.
+- Python ingestion pipeline using `uv`, PDF extraction tools, and Pydantic.
 - PostgreSQL full-text search plus pgvector for production RAG; lexical-only retrieval remains a supported fallback.
 - First-party DeepSeek Responses API where deployment canaries pass, with a Chat Completions adapter as a compatibility fallback.
 - Cloudflare R2 or equivalent object storage/CDN for optimized 3D and image assets.

@@ -1,4 +1,4 @@
-import type { SourceRef, Sourced } from '@janus/domain/evidence';
+import type { SourceRef } from '@janus/domain/evidence';
 import { createPublishedObservationResolver } from '@janus/domain/observatory-engine';
 import { PublishedNumericTableSchema } from '@janus/domain/published-table';
 import type { ScenarioId } from '@janus/domain/scenario';
@@ -148,14 +148,6 @@ export function sourceRefLabel(sourceRef: SourceRef): string {
     .join(', ');
 }
 
-export function sourcedDisplay(field: Sourced<unknown>): string {
-  if (field.captureStatus !== 'captured') {
-    return field.captureStatus.replaceAll('_', ' ');
-  }
-  if (Array.isArray(field.value)) return field.value.join(' / ');
-  return String(field.display ?? field.value);
-}
-
 const resolveObservation = createPublishedObservationResolver(observabilityJson);
 
 function buildScenarioProfile(scenarioId: ScenarioId) {
@@ -228,5 +220,3 @@ export function getScenarioProfile(scenarioId: ScenarioId): ScenarioProfile {
 export const allScenarioProfiles = morphologyDataset.records.map(({ scenarioId }) =>
   getScenarioProfile(scenarioId),
 );
-
-export const verticalSliceProfiles = (['S1', 'S4', 'S9'] as const).map(getScenarioProfile);

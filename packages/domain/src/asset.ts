@@ -136,4 +136,3 @@ export const AssetLedgerSchema = z.object({
 });
 
 export type AssetLedgerEntry = z.infer<typeof AssetLedgerEntrySchema>;
-export type AssetLedger = z.infer<typeof AssetLedgerSchema>;

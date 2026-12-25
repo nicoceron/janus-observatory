@@ -35,8 +35,6 @@
     "links:validate": "tsx scripts/validate-links-citations.ts",
     "eval:research": "tsx scripts/eval-research.ts",
     "bundle:check": "tsx scripts/check-bundle-budgets.ts",
-    "qa:capture": "tsx scripts/capture-release-qa.ts",
-    "qa:motion": "tsx scripts/capture-premium-motion-qa.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm lint:python && pnpm test:python && pnpm lint:resilience && pnpm test:resilience && pnpm resilience:validate && pnpm source:validate && pnpm data:generate:check && pnpm data:validate && pnpm assets:validate && pnpm links:validate && pnpm eval:research && pnpm build && pnpm bundle:check",

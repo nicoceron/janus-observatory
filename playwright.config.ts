@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const port = 3100;
+// Two checkouts can test at once when each has its own port.
+const port = Number(process.env.JANUS_E2E_PORT ?? 3100);
 const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? `http://127.0.0.1:${port}`;
 
 // Hosted Linux runners give WebKit only software WebGL, where these long 3D journeys stall for
@@ -42,8 +43,7 @@ export default defineConfig({
     video: process.env.CI ? 'on-first-retry' : 'retain-on-failure',
   },
   webServer: {
-    command:
-      'pnpm --filter @janus/web build && pnpm --filter @janus/web start --hostname 127.0.0.1 --port 3100',
+    command: `pnpm --filter @janus/web build && pnpm --filter @janus/web start --hostname 127.0.0.1 --port ${port}`,
     env: {
       JANUS_ENABLE_HTTPS_UPGRADE: 'false',
       NEXT_TELEMETRY_DISABLED: '1',

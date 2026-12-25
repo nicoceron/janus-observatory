@@ -68,16 +68,6 @@ function field(s: Sculpture, m: THREE.Matrix4, i: number) {
     }
   }
 }
-export function satellite(s: Sculpture, color: string) {
-  s.box([0.08, 0.075, 0.12], cream, [0, 0, 0]);
-  for (const side of [-1, 1]) {
-    s.box([0.135, 0.008, 0.12], '#376487', [side * 0.11, 0, 0]);
-    for (let row = 0; row < 3; row++)
-      s.box([0.13, 0.01, 0.003], color, [side * 0.11, 0.006, (row - 1) * 0.035]);
-  }
-  s.bar([0, 0.04, 0], [0, 0.14, 0], 0.005, color);
-  s.ico(0.034, color, [0, 0.145, 0], [1, 0.3, 1]);
-}
 
 /** Original terrestrial vegetation and houses; living traffic is a separate articulated layer. */
 export function addWorldBiomes(

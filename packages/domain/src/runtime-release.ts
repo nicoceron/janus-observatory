@@ -25,5 +25,3 @@ export const RuntimeReleaseIdentitySchema = z
       });
     }
   });
-
-export type RuntimeReleaseIdentity = z.infer<typeof RuntimeReleaseIdentitySchema>;
