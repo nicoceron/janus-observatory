@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('the story sky hydrates without console mismatches across browser engines', async ({
   page,
-}, info) => {
+}) => {
   test.setTimeout(60000);
   const hydrationErrors: string[] = [];
   page.on('console', (message) => {
@@ -45,6 +45,5 @@ test('the story sky hydrates without console mismatches across browser engines',
       .getByLabel('Explore S3 models', { exact: true })
       .getByRole('button', { name: 'Inspect Earth', exact: true }),
   ).toBeVisible();
-  await page.screenshot({ path: `docs/qa/galactic-settle/${info.project.name}-s3.png` });
   expect(hydrationErrors).toEqual([]);
 });

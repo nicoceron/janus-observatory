@@ -6,13 +6,15 @@ test.setTimeout(60000);
 test('names appear only on demand and interaction follows the scene through motion and backscroll', async ({
   page,
   isMobile,
-}, info) => {
+}) => {
   await page.goto('/');
   await expect(page.locator('[data-stage-status]')).toHaveAttribute('data-stage-status', 'ready', {
     timeout: 45000,
   });
   await page.getByRole('button', { name: 'Chapters', exact: true }).click();
   await page.getByRole('button', { name: '04 S3 Golden Age', exact: true }).click();
+  // The jump moves the focus to its chapter when it arrives, so a key pressed earlier is lost.
+  await expect(page.locator('[data-voyage]')).toHaveAttribute('data-anchor-travel', 'idle');
   const region = page.getByLabel('Explore S3 models', { exact: true });
   const earth = region.getByRole('button', { name: 'Inspect Earth', exact: true });
   const moon = region.getByRole('button', { name: 'Inspect Luna', exact: true });
@@ -91,6 +93,4 @@ test('names appear only on demand and interaction follows the scene through moti
   await expect
     .poll(async () => Number(await page.locator('canvas').getAttribute('data-scene')))
     .toBeCloseTo(4, 2);
-  await page.mouse.move(0, 0);
-  await page.screenshot({ path: `docs/qa/spatial-systems/${info.project.name}-interaction.png` });
 });
