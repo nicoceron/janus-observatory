@@ -4,10 +4,10 @@
   "evidenceKind": "reimplemented",
   "status": "validated_experiment_report",
   "experiment": "janus-resilience-lab replication",
-  "generatedAt": "2026-08-30T06:05:48+00:00",
-  "implementationTreeHash": "sha256:c6b3d91af93048d701d4d6223b87b7c295390396e3ea2e65b89634b2a158c93d",
+  "generatedAt": "2026-12-25T00:30:18+00:00",
+  "implementationTreeHash": "sha256:9bbc9a232c25e8acbef9ffd3b9776f3bb020b5a25633a16a7f1f0eec130ce387",
   "canonicalInputHash": "sha256:b24feb50e1015ca65ddca909523c761b4af5b5886b23c02d49283a838f0fdcda",
-  "reportHash": "sha256:8de0535f5525d1337cc9b5810fc2419e0742493e00f64a8afdb8887f5a5e0145",
+  "reportHash": "sha256:20bc0a324ef7ead3d4a90a4c783c546642c9ffd8a7dfd66bb1628fdf5d527965",
   "canonicalSource": {
     "sourceId": "JANUS-PAPER-05",
     "sourceVersion": "arXiv:2604.13774v1",
