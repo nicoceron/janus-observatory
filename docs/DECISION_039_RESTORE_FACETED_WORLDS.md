@@ -1,7 +1,7 @@
 # Decision 039 — Restore the faceted Blender worlds
 
-2026-11-17. Withdraws the artwork of [Decision 035](DECISION_035_STORY_DRAWN_LOW_POLY_WORLDS.md)
-(code-drawn low-poly worlds) and [Decision 038](DECISION_038_BLENDER_KIT.md) (the Blender model
+2026-11-17. Withdraws the artwork of Decision 035 (code-drawn low-poly worlds) and Decision 038
+(the Blender model
 kit). The site's worlds, explorer studies, observer and telescope return to the faceted
 Blender-finished artwork of Decisions 014–020, 028 and
 [034](DECISION_034_CONTOUR_COASTS_AND_EXPERIENCE_POLISH.md), as it stood at commit `2eb0a46`
