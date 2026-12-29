@@ -5,7 +5,7 @@ import { expect, test, type Page } from '@playwright/test';
 async function geometry(page: Page) {
   return page.evaluate(() => {
     const portrait = document.querySelector<HTMLElement>('[data-world-portrait]')!;
-    const controls = document.querySelector<HTMLElement>('[class*="__controls"]')!;
+    const controls = document.querySelector<HTMLElement>('[data-observatory-controls]')!;
     const rect = (element: Element) => {
       const { x, y, width, height } = element.getBoundingClientRect();
       return { x, y: y + scrollY, width, height };
