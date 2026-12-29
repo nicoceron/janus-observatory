@@ -25,6 +25,16 @@ pnpm install
 pnpm dev
 ```
 
+### LLM Provider Configuration (Research Companion)
+
+When live generation is enabled (`JANUS_AGENT_LIVE_ENABLED=true`), `@janus/agent` uses `DEEPSEEK_API_KEY` (`https://api.deepseek.com`, `deepseek-v4-flash`, `responses` protocol; configurable via `JANUS_LLM_BASE_URL`, `JANUS_LLM_MODEL`, `JANUS_LLM_PROTOCOL`) when set. If `DEEPSEEK_API_KEY` is unset, it ignores legacy `JANUS_LLM_*` overrides and automatically falls back to `$0` free OpenAI-compatible tiers in order:
+
+1. **Groq Free** (`GROQ_API_KEY`, `https://api.groq.com/openai/v1`, `GROQ_FREE_MODEL` defaulting to `openai/gpt-oss-120b` → `qwen/qwen3.8-27b`)
+2. **OpenRouter `:free`** (`OPENROUTER_API_KEY`, `https://openrouter.ai/api/v1`, `OPENROUTER_FREE_MODEL` defaulting to `meta-llama/llama-3.3-70b-instruct:free`, strictly enforced to `openrouter/free` or `*:free`)
+3. **Google AI Studio Gemini Free** (`GEMINI_API_KEY`, `https://generativelanguage.googleapis.com/v1beta/openai`, `GEMINI_FREE_MODEL` defaulting to `gemini-3.5-flash-lite`)
+
+See `.env.example` for all optional overrides.
+
 ## Verification & Deployment
 
 ```bash

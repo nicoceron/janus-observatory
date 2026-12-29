@@ -1,4 +1,4 @@
-const credentialPattern = /\b(?:sk|pa)-[A-Za-z0-9_-]{12,}\b/g;
+const credentialPattern = /\b(?:sk|pa|gsk)[-_][A-Za-z0-9_-]{12,}\b|\bAIza[0-9A-Za-z_-]{20,}\b/g;
 
 export function redactCredentials(value: string): string {
   return value.replace(credentialPattern, '[REDACTED]');
