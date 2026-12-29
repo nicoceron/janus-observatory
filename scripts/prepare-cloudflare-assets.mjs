@@ -55,7 +55,17 @@ await writeFile(
   join(output, '_headers'),
   `/_next/static/*
   Cache-Control: public, max-age=31536000, immutable
+/assets/models/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/observer/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/scenarios/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/hero/*
+  Cache-Control: public, max-age=31536000, immutable
 /assets/blender/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/assets/planets/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /*
   X-Content-Type-Options: nosniff
