@@ -8,10 +8,7 @@ data/generated/
 experiments/resilience-lab/
 
 # Authored/generated review artifacts; their generators preserve deterministic layout.
-assets/sources/janus-cinematic/shot-metadata.json
 assets/sources/janus-cinematic/shot-metadata-v2.json
-docs/qa/cinematic-rebuild/*-report.json
-docs/qa/cinematic-rebuild/browser/
 media/cinematic-review/public/review/
 
 # Original procedural route geometry; owned by scripts/generate-activity-paths.ts.

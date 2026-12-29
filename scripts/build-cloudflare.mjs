@@ -75,6 +75,7 @@ async function audit(directory) {
 await audit(join(root, 'tmp/cloudflare-dry'));
 await audit(join(root, 'apps/web/.open-next/assets'));
 await audit(join(root, 'apps/web/.open-next/cache'));
+await mkdir(join(root, 'docs/qa/cloudflare-release'), { recursive: true });
 await writeFile(
   join(root, 'docs/qa/cloudflare-release/bundle.json'),
   JSON.stringify(

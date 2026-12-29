@@ -41,7 +41,6 @@ assets/sources/fab/*.blend1
 assets/sources/fab/extracted/
 assets/sources/generated/scenarios/*.png
 docs/qa/fab-source-inspection/
-docs/qa/janus-fab-observer-v2/frame-*.png
 
 # Repo-local Codex home (auth.json, sessions, logs) - separate account for this repo
 .codex/
@@ -49,9 +48,6 @@ docs/qa/janus-fab-observer-v2/frame-*.png
 # Recoverable Blender autosave and intermediate review frames stay local.
 assets/sources/janus-cinematic/*.blend1
 media/cinematic-review/public/review/
-docs/qa/cinematic-rebuild/browser/
-docs/qa/cinematic-rebuild/debug-*.png
-docs/qa/cinematic-rebuild/observer/motion/
 assets/blender/*.blend1
 assets/blender/kit/*.blend1
 
