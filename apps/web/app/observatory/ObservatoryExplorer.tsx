@@ -496,7 +496,7 @@ export function ObservatoryExplorer() {
           </p>
         </header>
 
-        <div className={styles.controls}>
+        <div className={styles.controls} data-observatory-controls>
           <fieldset>
             <legend className={styles.controlLegend}>1. Pick a future</legend>
             <div className={styles.scenarioChoices}>
